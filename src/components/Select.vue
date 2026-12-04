@@ -1102,7 +1102,7 @@ export default {
       ]
 
       if (
-        this.searchEl === undefined ||
+        !this.searchEl ||
         ignoredButtons
           .filter(Boolean)
           .some((ref) => ref.contains(event.target) || ref === event.target)
