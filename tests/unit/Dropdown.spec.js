@@ -16,6 +16,19 @@ describe('Toggling Dropdown', () => {
     expect(Select.vm.open).toEqual(false)
   })
 
+  it('should not throw when the search input cannot be found', () => {
+    const Select = shallowMount(VueSelect, {
+      propsData: { options: ['one'] },
+      scopedSlots: { search: '<span slot-scope="props"></span>' },
+    })
+
+    expect(Select.vm.searchEl).toBeNull()
+    expect(() =>
+      Select.vm.toggleDropdown({ target: document.body, preventDefault })
+    ).not.toThrow()
+    expect(Select.vm.open).toEqual(false)
+  })
+
   it('should open the dropdown when the el is clicked', () => {
     const Select = selectWithProps({
       value: [{ label: 'one' }],
