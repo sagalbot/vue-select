@@ -45,6 +45,27 @@ describe('Filtering Options', () => {
     expect(Select.vm.filteredOptions).toEqual(['Bar', 'Baz'])
   })
 
+  it('should filter without case-sensitivity in a Turkish browser', () => {
+    // Lowercase the way a Turkish browser does, where "I" becomes "ı".
+    const spy = jest
+      .spyOn(String.prototype, 'toLocaleLowerCase')
+      .mockImplementation(function () {
+        return this.replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase()
+      })
+
+    const Select = shallowMount(VueSelect, {
+      propsData: { options: ['INBOX', 'İzmir'] },
+    })
+
+    Select.vm.search = 'inbox'
+    expect(Select.vm.filteredOptions).toEqual(['INBOX'])
+
+    Select.vm.search = 'izmir'
+    expect(Select.vm.filteredOptions).toEqual(['İzmir'])
+
+    spy.mockRestore()
+  })
+
   it('can filter an array of objects based on the objects label key', () => {
     const Select = shallowMount(VueSelect, {
       propsData: {

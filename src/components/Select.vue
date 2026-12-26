@@ -453,10 +453,12 @@ export default {
     filterBy: {
       type: Function,
       default(option, label, search) {
+        const text = label || ''
+        // In Turkish and Azerbaijani browsers the locale lowercase of "I" is
+        // "ı", so also compare with the locale-independent mapping.
         return (
-          (label || '')
-            .toLocaleLowerCase()
-            .indexOf(search.toLocaleLowerCase()) > -1
+          text.toLocaleLowerCase().indexOf(search.toLocaleLowerCase()) > -1 ||
+          text.toLowerCase().indexOf(search.toLowerCase()) > -1
         )
       },
     },
